@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  title: Templates API
+  title: Templates and blocks API
   description: |
     Create, find, and update HTML email templates and HTML blocks in the **Asset manager** in {user.mkg}. This API is part of the Assets API.
 
