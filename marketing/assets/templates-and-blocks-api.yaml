@@ -6,12 +6,12 @@ info:
 
     ### What the API shows
 
-    - **Templates:** only templates built in the HTML editor. Templates built in the BEE or Designer visual editor aren't returned and can't be updated through the API. Templates you create through the API are HTML-editor templates.
-    - **Blocks:** only HTML blocks. Legacy blocks (made before 2023) aren't listed, and reading or updating them returns `404`. Migrate a legacy block to the new HTML block in the application first.
+    - **Templates**: only templates built in the HTML editor. The API doesn't return templates built in the BEE or Designer visual editor, and you can't update them through the API. Templates you create through the API are HTML-editor templates.
+    - **Blocks**: only HTML blocks. Legacy blocks (made before 2023) aren't listed, and reading or updating them returns `404`. Migrate a legacy block to the new HTML block in the application first.
 
     ### Browser requests
 
-    Browser-based integrations, such as Figma or Canva plugins, can call the API from any origin. The responses of the endpoints have `Access-Control-Allow-Origin` with the request's origin. This includes errors such as `400`, `401`, `403`, `404`, `413`, `429`, `500`, and `503`. Preflight (`OPTIONS`) requests are answered with the methods of the URL and the `Authorization` and `Content-Type` headers. Preflight requests don't count toward the rate limits.
+    Browser-based integrations, such as Figma or Canva plugins, can call the API from any origin. The responses of the endpoints have `Access-Control-Allow-Origin` with the request's origin. This includes errors such as `400`, `401`, `403`, `404`, `413`, `429`, `500`, and `503`. The API answers preflight (`OPTIONS`) requests with the methods of the URL and the `Authorization` and `Content-Type` headers. Preflight requests don't count toward the rate limits.
   version: 1.0.0
 
 servers:
@@ -110,15 +110,15 @@ paths:
         `name`, `subject`, `preheader`, and `html` hold the template's default language. `translations` holds the other languages, keyed by the language code that the customer's `language` property uses, such as `de`.
 
         - Each code must be one of the languages in the project settings. Otherwise the request returns `400` and lists the project's languages.
-        - Language codes ignore letter case. `DE` is stored as the project settings spell it, and `de` and `DE` can't both be present.
+        - Language codes ignore letter case. The API stores `DE` as the project settings spell it, and `de` and `DE` can't both be present.
         - A language keeps its sender settings from the application. A new language gets the sender of the default language, like in the application: the integration, sender email, and sender name, or the sender profile. It doesn't get the reply-to address.
 
         ### Size limits
 
         - `name`: up to 255 characters.
         - `subject` and `preheader`: up to 1,000 characters.
-        - `html`: up to 200,000 bytes in UTF-8, for each language. Only the sent HTML is checked.
-        - Request body: a body larger than 2,000,000 bytes is rejected with `413` before it is read.
+        - `html`: up to 200,000 bytes in UTF-8, for each language. The API checks only the sent HTML.
+        - Request body: the API rejects a body larger than 2,000,000 bytes with `413` before it reads it.
 
         ### Rate limits
 
@@ -234,13 +234,13 @@ paths:
       description: |
         Replaces the HTML in place, or changes the name, subject, preheader, or translations. Only the fields you send change. The ID stays the same.
 
-        Sending `translations` replaces all other languages, like a save in the application. Languages you leave out are removed, and `{}` removes all of them. The rules for language codes, sender settings, and size limits are the same as in Create a template.
+        Sending `translations` replaces all other languages, like a save in the application. The API removes languages you leave out, and `{}` removes all of them. The rules for language codes, sender settings, and size limits are the same as in Create a template.
 
         ### Rate limits
 
         Rate limits apply per project. Creating and updating templates share one limit: 2 requests per second, 20 per minute, and 100 per hour.
 
-        If a template has a setting that the API doesn't write and that isn't valid, for example after a change in the application, an update returns `400` with `{"errors": {"_global": ["The item has settings that are not valid. Fix them in the application."]}}`.
+        Some templates have a setting that the API doesn't write and that isn't valid, for example after a change in the application. For such a template, an update returns `400` with `{"errors": {"_global": ["The item has settings that are not valid. Fix them in the application."]}}`.
 
         ### Authorization
 
@@ -375,7 +375,7 @@ paths:
         ### Size limits
 
         - `html`: up to 614,400 characters for each language. The 200,000-byte limit of templates doesn't apply.
-        - Request body: a body larger than 2,000,000 bytes is rejected with `413` before it is read. A block with many large languages doesn't fit.
+        - Request body: the API rejects a body larger than 2,000,000 bytes with `413` before it reads it. A block with many large languages doesn't fit.
 
         ### Rate limits
 
@@ -479,7 +479,7 @@ paths:
       description: |
         Replaces the HTML in place, or changes the name or translations. Only the fields you send change. The HTML of all languages together must use every parameter the block defines, and no other parameter.
 
-        Sending `translations` replaces all other languages, like a save in the application. Languages you leave out are removed, and `{}` removes all of them.
+        Sending `translations` replaces all other languages, like a save in the application. The API removes languages you leave out, and `{}` removes all of them.
 
         ### Rate limits
 
@@ -543,7 +543,7 @@ components:
       type: http
       scheme: basic
       description: |
-        HTTP Basic authentication with a private API key: the public key as the username and the private key as the password, sent in the `Authorization` header:
+        HTTP Basic authentication with a private API key. Use the public key as the username and the private key as the password, sent in the `Authorization` header:
 
         `Authorization: Basic base64(<public-key>:<private-key>)`
 
@@ -761,7 +761,7 @@ components:
           schema:
             $ref: '#/components/schemas/ErrorResponse'
     Unauthorized:
-      description: The credentials are missing or wrong, or a public key was used.
+      description: The credentials are missing or wrong, or you used a public key.
     Forbidden:
       description: The API group doesn't have the permission the method needs.
     NotFound:

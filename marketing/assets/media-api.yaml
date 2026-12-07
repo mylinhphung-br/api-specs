@@ -289,7 +289,7 @@ components:
       type: http
       scheme: basic
       description: |
-        HTTP Basic authentication with a private API key: the public key as the username and the private key as the password, sent in the `Authorization` header:
+        HTTP Basic authentication with a private API key. Use the public key as the username and the private key as the password, sent in the `Authorization` header:
 
         `Authorization: Basic base64(<public-key>:<private-key>)`
 
