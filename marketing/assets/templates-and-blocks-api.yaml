@@ -58,7 +58,7 @@ paths:
         ### Authorization
 
         - **Access type**: private access
-        - **Permission required**: Assets > Get template list
+        - **Permission required**: **Assets** > **Get template list**
       parameters:
         - $ref: '#/components/parameters/ProjectToken'
         - name: name
@@ -127,7 +127,7 @@ paths:
         ### Authorization
 
         - **Access type**: private access
-        - **Permission required**: Assets > Create template
+        - **Permission required**: **Assets** > **Create template**
       parameters:
         - $ref: '#/components/parameters/ProjectToken'
       requestBody:
@@ -205,7 +205,7 @@ paths:
         ### Authorization
 
         - **Access type**: private access
-        - **Permission required**: Assets > Get template
+        - **Permission required**: **Assets** > **Get template**
       parameters:
         - $ref: '#/components/parameters/ProjectToken'
         - $ref: '#/components/parameters/TemplateId'
@@ -245,7 +245,7 @@ paths:
         ### Authorization
 
         - **Access type**: private access
-        - **Permission required**: Assets > Update template
+        - **Permission required**: **Assets** > **Update template**
       parameters:
         - $ref: '#/components/parameters/ProjectToken'
         - $ref: '#/components/parameters/TemplateId'
@@ -320,7 +320,7 @@ paths:
         ### Authorization
 
         - **Access type**: private access
-        - **Permission required**: Assets > Get block list
+        - **Permission required**: **Assets** > **Get block list**
       parameters:
         - $ref: '#/components/parameters/ProjectToken'
         - name: name
@@ -384,7 +384,7 @@ paths:
         ### Authorization
 
         - **Access type**: private access
-        - **Permission required**: Assets > Create block
+        - **Permission required**: **Assets** > **Create block**
       parameters:
         - $ref: '#/components/parameters/ProjectToken'
       requestBody:
@@ -450,7 +450,7 @@ paths:
         ### Authorization
 
         - **Access type**: private access
-        - **Permission required**: Assets > Get block
+        - **Permission required**: **Assets** > **Get block**
       parameters:
         - $ref: '#/components/parameters/ProjectToken'
         - $ref: '#/components/parameters/BlockId'
@@ -488,7 +488,7 @@ paths:
         ### Authorization
 
         - **Access type**: private access
-        - **Permission required**: Assets > Update block
+        - **Permission required**: **Assets** > **Update block**
       parameters:
         - $ref: '#/components/parameters/ProjectToken'
         - $ref: '#/components/parameters/BlockId'

@@ -61,7 +61,7 @@ paths:
         ### Authorization
 
         - **Access type**: private access
-        - **Permission required**: Assets > Get file list
+        - **Permission required**: **Assets** > **Get file list**
       parameters:
         - $ref: '#/components/parameters/ProjectToken'
         - name: path
@@ -144,7 +144,7 @@ paths:
         ### Authorization
 
         - **Access type**: private access
-        - **Permission required**: Assets > Create file
+        - **Permission required**: **Assets** > **Create file**
       parameters:
         - $ref: '#/components/parameters/ProjectToken'
       requestBody:
@@ -206,7 +206,7 @@ paths:
         ### Authorization
 
         - **Access type**: private access
-        - **Permission required**: Assets > Get file
+        - **Permission required**: **Assets** > **Get file**
       parameters:
         - $ref: '#/components/parameters/ProjectToken'
         - $ref: '#/components/parameters/FileId'
@@ -240,7 +240,7 @@ paths:
         ### Authorization
 
         - **Access type**: private access
-        - **Permission required**: Assets > Update file
+        - **Permission required**: **Assets** > **Update file**
       parameters:
         - $ref: '#/components/parameters/ProjectToken'
         - $ref: '#/components/parameters/FileId'
