@@ -426,7 +426,7 @@ paths:
             Validation error. The `errors` object has one of two shapes:
 
             - **Jinja or parameter errors**: `errors.code` is `InvalidJinjaError` for invalid Jinja syntax, or `UnknownBlockParameter` when the HTML of any language uses a parameter (`params.x`). `errors.variables.parameters` lists the names.
-            - **Other errors**: a map of field paths to messages, such as `errors.html` or `errors["translations.de.html"]`. Body fields that the endpoint doesn't accept are listed in one message.
+            - **Other errors**: a map of field paths to messages, such as `errors.html` when the HTML uses a variable the block can't know, or `errors["translations.de.html"]` for a translation. Body fields that the endpoint doesn't accept are listed in one message.
           content:
             application/json:
               schema:
@@ -483,7 +483,7 @@ paths:
         - Blocks
       summary: Update a block
       description: |
-        Replaces the HTML in place, or changes the name or translations. Only the fields you send change. The HTML of all languages together must use every parameter the block defines, and no other parameter.
+        Replaces the HTML in place, or changes the name or translations. Only the fields you send change. The HTML of all languages together must use every parameter the block defines, and no other parameter. A parameter that the HTML uses but the block doesn't define returns `UnknownBlockParameter`. A defined parameter that the new HTML no longer uses returns `UnusedBlockParameter`.
 
         Sending `translations` replaces all other languages, like a save in the application. The API removes languages you leave out, and `{}` removes all of them.
 
@@ -553,7 +553,7 @@ components:
 
         `Authorization: Basic base64(<public-key>:<private-key>)`
 
-        The API group needs the matching permission in the **Assets** tab of the group's permissions. Each endpoint has its own permission.
+        The API group needs the matching permission in the **Assets** tab of the group's permissions. Each endpoint has its own permission, and templates and blocks have separate permissions.
 
   parameters:
     ProjectToken:
