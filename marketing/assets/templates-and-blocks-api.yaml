@@ -175,7 +175,10 @@ paths:
                 $ref: '#/components/schemas/Template'
         '400':
           description: |
-            Validation error. `errors.code` is `InvalidJinjaError` when `html`, `subject`, or `preheader` has invalid Jinja syntax. `errors.variables.field` names the field, such as `html` or `translations.de.html`, and `errors.variables.detail` gives the parser message with the line. Other validation errors map each field path to messages, for example `errors.html` or `errors["translations.de.html"]` when the HTML uses a variable the template can't know. The API removes leading and trailing whitespace from `name`, and `name` can't be blank. Body fields that the endpoint doesn't accept also return `400`, listed in one message, for example `{"errors": {"_global": ["Unknown fields: tags"]}}`.
+            Validation error. The `errors` object has one of two shapes:
+
+            - **Invalid Jinja syntax**: `errors.code` is `InvalidJinjaError` when `html`, `subject`, or `preheader` has invalid Jinja syntax. `errors.variables.field` names the field, such as `html` or `translations.de.html`. `errors.variables.detail` gives the parser message with the line.
+            - **Other errors**: a map of field paths to messages, such as `errors.html` when the HTML uses a variable the template can't know, or `errors["translations.de.html"]` for a translation. Body fields that the endpoint doesn't accept are listed in one message, for example `{"errors": {"_global": ["Unknown fields: tags"]}}`.
           content:
             application/json:
               schema:
@@ -420,7 +423,10 @@ paths:
                 $ref: '#/components/schemas/Block'
         '400':
           description: |
-            Validation error. `errors.code` is `InvalidJinjaError` for invalid Jinja syntax, and `UnknownBlockParameter` when the HTML of any language uses a parameter (`params.x`). `errors.variables.parameters` lists the names. Other validation errors map each field path to messages, for example `errors.html` or `errors["translations.de.html"]` when the HTML uses a variable the block can't know. The API removes leading and trailing whitespace from `name`, and `name` can't be blank.
+            Validation error. The `errors` object has one of two shapes:
+
+            - **Jinja or parameter errors**: `errors.code` is `InvalidJinjaError` for invalid Jinja syntax, or `UnknownBlockParameter` when the HTML of any language uses a parameter (`params.x`). `errors.variables.parameters` lists the names.
+            - **Other errors**: a map of field paths to messages, such as `errors.html` or `errors["translations.de.html"]`. Body fields that the endpoint doesn't accept are listed in one message.
           content:
             application/json:
               schema:
